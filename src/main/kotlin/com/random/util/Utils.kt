@@ -179,6 +179,7 @@ fun <T> format(value: T): String =
         is Array<*> -> shortFormatArrayIfNeeded(value)
         is IntArray -> shortFormatArrayIfNeeded(value.toTypedArray())
         is CharArray -> shortFormatArrayIfNeeded(value.toTypedArray())
+        is BooleanArray -> shortFormatArrayIfNeeded(value.toTypedArray())
         is Pair<*, *> -> (format(value.first!!) to format(value.second!!)).toString()
         is Triple<*, *, *> -> "(${format(value.first)}, ${format(value.second)}, ${format(value.third)})"
         is List<*> -> shortFormatArrayIfNeeded(value.toTypedArray())
@@ -200,6 +201,7 @@ fun areEqual(obj1: Any?, obj2: Any?): Boolean {
         obj1 is Array<*> && obj2 is Array<*> -> obj1.size == obj2.size && obj1.withIndex().all { (i, it) -> areEqual(it, obj2[i]) }
         obj1 is IntArray && obj2 is IntArray -> obj1.size == obj2.size && obj1.withIndex().all { (i, it) -> areEqual(it, obj2[i]) }
         obj1 is CharArray && obj2 is CharArray -> obj1.size == obj2.size && obj1.withIndex().all { (i, it) -> areEqual(it, obj2[i]) }
+        obj1 is BooleanArray && obj2 is BooleanArray -> obj1.size == obj2.size && obj1.withIndex().all { (i, it) -> areEqual(it, obj2[i]) }
         obj1 is List<*> && obj2 is List<*> -> obj1.size == obj2.size && obj1.withIndex().all { (i, it) -> areEqual(it, obj2[i]) }
         obj1 is List<*> && obj2 is Array<*> -> obj1.size == obj2.size && obj1.withIndex().all { (i, it) -> areEqual(it, obj2[i]) }
         obj1 is Array<*> && obj2 is List<*> -> obj1.size == obj2.size && obj1.withIndex().all { (i, it) -> areEqual(it, obj2[i]) }
