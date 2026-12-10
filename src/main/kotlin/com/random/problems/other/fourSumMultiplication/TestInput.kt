@@ -2,7 +2,7 @@ package com.random.problems.other.fourSumMultiplication
 
 import com.random.util.getResourceAsText
 
-const val SMALL_FILE_PATH = "/other/fourSumMultiplication/TestCase0"
+const val SMALL_FILE_PATH = "/other/fourSumMultiplication/TestCase00"
 const val MEDIUM_FILE_PATH = "/other/fourSumMultiplication/TestCase1"
 const val LARGE_FILE_PATH = "/other/fourSumMultiplication/TestCase2"
 const val VERY_LARGE_FILE_PATH = "/other/fourSumMultiplication/TestCase3"
